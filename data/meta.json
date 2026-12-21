@@ -1,15 +1,15 @@
 {
-  "lastUpdated": "2026-12-14T21:52:43+09:00",
-  "lastUpdatedKST": "2026-12-14 21:52 KST",
+  "lastUpdated": "2026-12-21T13:25:35+09:00",
+  "lastUpdatedKST": "2026-12-21 13:25 KST",
   "isSample": false,
-  "modelCount": 277,
+  "modelCount": 285,
   "providerCounts": {
     "OpenAI": 92,
-    "Google": 50,
-    "Qwen (Alibaba)": 47,
+    "Google": 53,
+    "Qwen (Alibaba)": 48,
     "Anthropic": 34,
-    "DeepSeek": 19,
-    "Mistral": 19,
+    "DeepSeek": 21,
+    "Mistral": 21,
     "xAI": 9,
     "Meta": 7
   },
