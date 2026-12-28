@@ -1,7 +1,207 @@
 {
   "source": "https://openrouter.ai/api/v1/models",
-  "count": 204,
+  "count": 198,
   "models": [
+    {
+      "id": "anthropic/claude-opus-5.6",
+      "name": "Claude Opus 5.6",
+      "provider": "Anthropic",
+      "inputPrice": 4,
+      "outputPrice": 20,
+      "contextLength": 1000000,
+      "maxOutputTokens": 128000,
+      "created": "2026-12-22",
+      "modality": "text+image+file->text",
+      "description": "Claude Opus 5.6 is Anthropic's flagship model for demanding reasoning, coding, and long-horizon agentic work, succeeding Claude Opus 5.5 at the same price.",
+      "variants": [
+        {
+          "type": "batch",
+          "id": "anthropic/claude-opus-5.6:batch",
+          "inputPrice": 2,
+          "outputPrice": 10
+        }
+      ]
+    },
+    {
+      "id": "anthropic/claude-sonnet-5.6",
+      "name": "Claude Sonnet 5.6",
+      "provider": "Anthropic",
+      "inputPrice": 2,
+      "outputPrice": 10,
+      "contextLength": 1000000,
+      "maxOutputTokens": 128000,
+      "created": "2026-12-22",
+      "modality": "text+image+file->text",
+      "description": "Claude Sonnet 5.6 is Anthropic's Sonnet-class model for high-volume coding, agentic, and everyday knowledge work, succeeding Claude Sonnet 5.5 at the same per-token price.",
+      "variants": [
+        {
+          "type": "batch",
+          "id": "anthropic/claude-sonnet-5.6:batch",
+          "inputPrice": 1,
+          "outputPrice": 5
+        }
+      ]
+    },
+    {
+      "id": "openai/gpt-6.2-cyber",
+      "name": "GPT-6.2 Cyber",
+      "provider": "OpenAI",
+      "inputPrice": 40,
+      "outputPrice": 200,
+      "contextLength": 1050000,
+      "maxOutputTokens": 128000,
+      "created": "2026-12-22",
+      "modality": "text->text",
+      "description": "GPT-6.2 Cyber is a reasoning model from OpenAI for authorized security research."
+    },
+    {
+      "id": "google/gemini-helium",
+      "name": "Gemini Helium",
+      "provider": "Google",
+      "inputPrice": 1.5,
+      "outputPrice": 7.5,
+      "contextLength": 1048576,
+      "maxOutputTokens": 65536,
+      "created": "2026-12-19",
+      "modality": "text+image+file+audio+video->text",
+      "description": "Gemini Helium is Google’s successor to Gemini Hydrogen.",
+      "variants": [
+        {
+          "type": "batch",
+          "id": "google/gemini-helium:batch",
+          "inputPrice": 0.75,
+          "outputPrice": 3.75
+        }
+      ]
+    },
+    {
+      "id": "mistralai/mistral-5-flash",
+      "name": "Mistral 5 Flash",
+      "provider": "Mistral",
+      "inputPrice": 0.084,
+      "outputPrice": 0.24,
+      "contextLength": 1048576,
+      "maxOutputTokens": 262144,
+      "created": "2026-12-18",
+      "modality": "text+image->text",
+      "description": "Mistral 5 Flash aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads."
+    },
+    {
+      "id": "mistralai/mistral-5-nano",
+      "name": "Mistral 5 Nano",
+      "provider": "Mistral",
+      "inputPrice": 0.042,
+      "outputPrice": 0.12,
+      "contextLength": 1048576,
+      "maxOutputTokens": 262144,
+      "created": "2026-12-18",
+      "modality": "text+image->text",
+      "description": "Mistral 5 Nano aka NemoChonk is a frontier multimodal (text and image input) model from Mistral AI built for reasoning, coding, and agentic workloads in latency-sensitive scenario…"
+    },
+    {
+      "id": "google/lyria-4",
+      "name": "Lyria 4",
+      "provider": "Google",
+      "inputPrice": 0,
+      "outputPrice": 0,
+      "contextLength": 1048576,
+      "maxOutputTokens": 65536,
+      "created": "2026-12-16",
+      "modality": "text+audio->text+audio",
+      "description": "Full-length songs are priced at $0.10 per song."
+    },
+    {
+      "id": "deepseek/deepseek-v4.1-flash-1214",
+      "name": "DeepSeek V4.1 Flash 1214",
+      "provider": "DeepSeek",
+      "inputPrice": 0.02,
+      "outputPrice": 0.1,
+      "contextLength": 1048576,
+      "maxOutputTokens": 943718,
+      "created": "2026-12-14",
+      "modality": "text+image->text",
+      "description": "DeepSeek V4.1 Flash 1214 is DeepSeek’s December 14 update for coding agents and computer use.",
+      "variants": [
+        {
+          "type": "batch",
+          "id": "deepseek/deepseek-v4.1-flash-1214:batch",
+          "inputPrice": 0.023,
+          "outputPrice": 0.135
+        },
+        {
+          "type": "tee",
+          "id": "deepseek/deepseek-v4.1-flash-1214:tee",
+          "inputPrice": 0.21,
+          "outputPrice": 1.1
+        }
+      ]
+    },
+    {
+      "id": "openai/gpt-6.3-astra",
+      "name": "GPT-6.3 Astra",
+      "provider": "OpenAI",
+      "inputPrice": 8,
+      "outputPrice": 40,
+      "contextLength": 1050000,
+      "maxOutputTokens": 128000,
+      "created": "2026-12-11",
+      "modality": "text+image+file+audio->text",
+      "description": "GPT-6.3 Astra is the flagship model in the GPT-6.3 series from OpenAI, built for the hardest work.",
+      "variants": [
+        {
+          "type": "batch",
+          "id": "openai/gpt-6.3-astra:batch",
+          "inputPrice": 4,
+          "outputPrice": 20
+        }
+      ]
+    },
+    {
+      "id": "google/gemini-nano-banana-3",
+      "name": "Nano Banana 3",
+      "provider": "Google",
+      "inputPrice": 1.5,
+      "outputPrice": 7.5,
+      "contextLength": 131072,
+      "maxOutputTokens": 65536,
+      "created": "2026-12-09",
+      "modality": "text+image->text+image",
+      "description": "Nano Banana 3 (Gemini Nano Banana 3) is Google's image generation and editing model, succeeding Nano Banana 2.1.",
+      "variants": [
+        {
+          "type": "batch",
+          "id": "google/gemini-nano-banana-3:batch",
+          "inputPrice": 0.75,
+          "outputPrice": 3.75
+        }
+      ]
+    },
+    {
+      "id": "qwen/qwen4-35b-a3b",
+      "name": "Qwen4 35B A3B",
+      "provider": "Qwen (Alibaba)",
+      "inputPrice": 0.06,
+      "outputPrice": 0.36,
+      "contextLength": 1048576,
+      "maxOutputTokens": 65536,
+      "created": "2026-12-04",
+      "modality": "text+image+video->text",
+      "description": "Qwen4-35B-A3B is an open-weight multimodal model from Alibaba's Qwen team, built on the same architecture as Qwen4 Max.",
+      "variants": [
+        {
+          "type": "batch",
+          "id": "qwen/qwen4-35b-a3b:batch",
+          "inputPrice": 0.03,
+          "outputPrice": 0.18
+        },
+        {
+          "type": "tee",
+          "id": "qwen/qwen4-35b-a3b:tee",
+          "inputPrice": 0.029,
+          "outputPrice": 0.175
+        }
+      ]
+    },
     {
       "id": "mistralai/pixtral-large-2502",
       "name": "Pixtral Large 2502",
@@ -150,8 +350,8 @@
       "id": "google/gemini-4-carbon",
       "name": "Gemini 4 Carbon",
       "provider": "Google",
-      "inputPrice": 2,
-      "outputPrice": 10,
+      "inputPrice": 4,
+      "outputPrice": 20,
       "contextLength": 1048576,
       "maxOutputTokens": 943718,
       "created": "2026-11-11",
@@ -161,8 +361,8 @@
         {
           "type": "batch",
           "id": "google/gemini-4-carbon:batch",
-          "inputPrice": 1,
-          "outputPrice": 5
+          "inputPrice": 2,
+          "outputPrice": 10
         }
       ]
     },
@@ -187,6 +387,18 @@
       ]
     },
     {
+      "id": "anthropic/claude-mythos-5.2",
+      "name": "Claude Mythos 5.2",
+      "provider": "Anthropic",
+      "inputPrice": 8,
+      "outputPrice": 40,
+      "contextLength": 1000000,
+      "maxOutputTokens": 128000,
+      "created": "2026-11-09",
+      "modality": "text+image+file->text",
+      "description": "Claude Mythos 5.2 is the same model as Claude Fable 5.2, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program)…"
+    },
+    {
       "id": "google/gemini-omni-1.2-flash",
       "name": "Gemini Omni 1.2 Flash",
       "provider": "Google",
@@ -209,6 +421,42 @@
       "created": "2026-11-05",
       "modality": "text+image+video->text+video",
       "description": "Gemini Omni 1.1 Flash is Google's native multimodal video generation and editing model, the generally available successor to Gemini Omni Flash Preview."
+    },
+    {
+      "id": "anthropic/claude-mythos-5",
+      "name": "Claude Mythos 5",
+      "provider": "Anthropic",
+      "inputPrice": 10,
+      "outputPrice": 50,
+      "contextLength": 1000000,
+      "maxOutputTokens": 128000,
+      "created": "2026-10-30",
+      "modality": "text+image+file->text",
+      "description": "Claude Mythos 5 is the same model as Claude Fable 5, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program) for…"
+    },
+    {
+      "id": "anthropic/claude-mythos-5.1",
+      "name": "Claude Mythos 5.1",
+      "provider": "Anthropic",
+      "inputPrice": 10,
+      "outputPrice": 50,
+      "contextLength": 1000000,
+      "maxOutputTokens": 128000,
+      "created": "2026-10-30",
+      "modality": "text+image+file->text",
+      "description": "Claude Mythos 5.1 is the same model as Claude Fable 5.1, offered by Anthropic to organizations verified through its verification programs (such as the Cyber Verification Program)…"
+    },
+    {
+      "id": "openai/gpt-5.6-cyber",
+      "name": "GPT-5.6 Cyber",
+      "provider": "OpenAI",
+      "inputPrice": 12.5,
+      "outputPrice": 75,
+      "contextLength": 400000,
+      "maxOutputTokens": 128000,
+      "created": "2026-10-30",
+      "modality": "text+image->text",
+      "description": "GPT-5.6 Cyber is OpenAI's purpose-trained cybersecurity model for approved defenders conducting authorized vulnerability research, exploit validation, and security testing."
     },
     {
       "id": "openai/gpt-6.1-terra",
@@ -254,8 +502,8 @@
       "id": "deepseek/deepseek-v4.1-flash-1017",
       "name": "DeepSeek V4.1 Flash 1017",
       "provider": "DeepSeek",
-      "inputPrice": 0.3,
-      "outputPrice": 1.2,
+      "inputPrice": 0.098,
+      "outputPrice": 0.294,
       "contextLength": 1048576,
       "maxOutputTokens": 393216,
       "created": "2026-10-17",
@@ -267,6 +515,12 @@
           "id": "deepseek/deepseek-v4.1-flash-1017:batch",
           "inputPrice": 0.035,
           "outputPrice": 0.149
+        },
+        {
+          "type": "tee",
+          "id": "deepseek/deepseek-v4.1-flash-1017:tee",
+          "inputPrice": 0.3,
+          "outputPrice": 1.2
         }
       ]
     },
@@ -274,8 +528,8 @@
       "id": "google/gemini-4-argon",
       "name": "Gemini 4 Argon",
       "provider": "Google",
-      "inputPrice": 2,
-      "outputPrice": 10,
+      "inputPrice": 4,
+      "outputPrice": 20,
       "contextLength": 1048576,
       "maxOutputTokens": 943718,
       "created": "2026-10-14",
@@ -285,8 +539,8 @@
         {
           "type": "batch",
           "id": "google/gemini-4-argon:batch",
-          "inputPrice": 1,
-          "outputPrice": 5
+          "inputPrice": 2,
+          "outputPrice": 10
         }
       ]
     },
@@ -320,7 +574,15 @@
       "maxOutputTokens": 58982,
       "created": "2026-10-07",
       "modality": "text+image->text+image",
-      "description": "Nano Banana 2.1 (Gemini Nano Banana 2.1) is Google's image generation and editing model on the Flash tier, succeeding Nano Banana 2 and Nano Banana Pro."
+      "description": "Nano Banana 2.1 (Gemini Nano Banana 2.1) is Google's image generation and editing model on the Flash tier, succeeding Nano Banana 2 and Nano Banana Pro.",
+      "variants": [
+        {
+          "type": "batch",
+          "id": "google/gemini-nano-banana-2.1:batch",
+          "inputPrice": 0.75,
+          "outputPrice": 3.75
+        }
+      ]
     },
     {
       "id": "mistralai/mistral-large-4-0",
@@ -542,10 +804,10 @@
       "id": "deepseek/deepseek-v4.1-flash",
       "name": "DeepSeek V4.1 Flash",
       "provider": "DeepSeek",
-      "inputPrice": 0.0498,
-      "outputPrice": 0.1992,
+      "inputPrice": 0.05,
+      "outputPrice": 0.24,
       "contextLength": 1048576,
-      "maxOutputTokens": 393216,
+      "maxOutputTokens": 943718,
       "created": "2026-09-10",
       "modality": "text+image->text",
       "description": "DeepSeek V4.1 Flash is a sparse mixture-of-experts model from DeepSeek, and the first built on the company's Causal Encoder-Decoder (CED) architecture.",
@@ -686,10 +948,10 @@
       "id": "qwen/qwen3.8-27b",
       "name": "Qwen3.8 27B",
       "provider": "Qwen (Alibaba)",
-      "inputPrice": 0.035,
-      "outputPrice": 1.5,
+      "inputPrice": 0.06,
+      "outputPrice": 1.96,
       "contextLength": 1024000,
-      "maxOutputTokens": 131072,
+      "maxOutputTokens": 235929,
       "created": "2026-08-15",
       "modality": "text+image+video->text",
       "description": "Qwen3.8 27B is an open-weight dense vision-language model from Qwen.",
@@ -699,6 +961,12 @@
           "id": "qwen/qwen3.8-27b:batch",
           "inputPrice": 0.16,
           "outputPrice": 2
+        },
+        {
+          "type": "tee",
+          "id": "qwen/qwen3.8-27b:tee",
+          "inputPrice": 0.04,
+          "outputPrice": 1.25
         }
       ]
     },
@@ -729,7 +997,7 @@
       "inputPrice": 1.32,
       "outputPrice": 3.96,
       "contextLength": 1048576,
-      "maxOutputTokens": 943718,
+      "maxOutputTokens": 393216,
       "created": "2026-08-13",
       "modality": "text->text",
       "description": "DeepSeek V4 Pro 0813 is a large-scale mixture-of-experts model from DeepSeek."
@@ -740,8 +1008,8 @@
       "provider": "Qwen (Alibaba)",
       "inputPrice": 2,
       "outputPrice": 6,
-      "contextLength": 1048576,
-      "maxOutputTokens": 65536,
+      "contextLength": 1000000,
+      "maxOutputTokens": 900000,
       "created": "2026-08-13",
       "modality": "text->text",
       "description": "Qwen3.8 2.4T A95B is an open-weight sparse mixture-of-experts model from Qwen and the open-weight variant of Qwen3.8 Max, with 95 billion active parameters out of 2.4 trillion tot…"
@@ -770,10 +1038,10 @@
       "id": "deepseek/deepseek-v4-flash-0731",
       "name": "DeepSeek V4 Flash 0731",
       "provider": "DeepSeek",
-      "inputPrice": 0.0434,
-      "outputPrice": 0.3,
+      "inputPrice": 0.06,
+      "outputPrice": 0.18,
       "contextLength": 1048576,
-      "maxOutputTokens": 943718,
+      "maxOutputTokens": 384000,
       "created": "2026-07-31",
       "modality": "text->text",
       "description": "DeepSeek V4 Flash 0731 is a sparse mixture-of-experts model from DeepSeek, with 13B active parameters out of 284B total.",
@@ -793,7 +1061,7 @@
       "inputPrice": 0.03,
       "outputPrice": 0.13,
       "contextLength": 1000000,
-      "maxOutputTokens": 65536,
+      "maxOutputTokens": 131072,
       "created": "2026-07-28",
       "modality": "text+image+video->text",
       "description": "Qwen3.7 Flash is a vision-language reasoning model from Alibaba."
@@ -902,8 +1170,8 @@
       "id": "openai/gpt-5.6-sol",
       "name": "GPT-5.6 Sol",
       "provider": "OpenAI",
-      "inputPrice": 4,
-      "outputPrice": 20,
+      "inputPrice": 5.5,
+      "outputPrice": 33,
       "contextLength": 1050000,
       "maxOutputTokens": 128000,
       "created": "2026-07-09",
@@ -913,8 +1181,8 @@
         {
           "type": "batch",
           "id": "openai/gpt-5.6-sol:batch",
-          "inputPrice": 2,
-          "outputPrice": 10
+          "inputPrice": 2.5,
+          "outputPrice": 15
         }
       ]
     },
@@ -922,8 +1190,8 @@
       "id": "openai/gpt-5.6-sol-pro",
       "name": "GPT-5.6 Sol Pro",
       "provider": "OpenAI",
-      "inputPrice": 4,
-      "outputPrice": 20,
+      "inputPrice": 5,
+      "outputPrice": 30,
       "contextLength": 1050000,
       "maxOutputTokens": 128000,
       "created": "2026-07-09",
@@ -933,8 +1201,8 @@
         {
           "type": "batch",
           "id": "openai/gpt-5.6-sol-pro:batch",
-          "inputPrice": 2,
-          "outputPrice": 10
+          "inputPrice": 2.5,
+          "outputPrice": 15
         }
       ]
     },
@@ -1020,7 +1288,15 @@
       "maxOutputTokens": 58982,
       "created": "2026-07-01",
       "modality": "text+image->text+image",
-      "description": "Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) is Google's fastest, most cost-efficient Gemini image model, built for high-velocity developer pipelines and rapid-fire visual exp…"
+      "description": "Nano Banana 2 Lite (Gemini 3.1 Flash Lite Image) is Google's fastest, most cost-efficient Gemini image model, built for high-velocity developer pipelines and rapid-fire visual exp…",
+      "variants": [
+        {
+          "type": "batch",
+          "id": "google/gemini-3.1-flash-lite-image:batch",
+          "inputPrice": 0.125,
+          "outputPrice": 0.75
+        }
+      ]
     },
     {
       "id": "google/gemini-3-pro-image",
@@ -1041,7 +1317,7 @@
       "inputPrice": 0.5,
       "outputPrice": 3,
       "contextLength": 131072,
-      "maxOutputTokens": 32768,
+      "maxOutputTokens": 58982,
       "created": "2026-06-18",
       "modality": "text+image->text+image",
       "description": "Gemini 3.1 Flash Image, a.k.a."
@@ -1226,22 +1502,30 @@
       "id": "qwen/qwen3.6-27b",
       "name": "Qwen3.6 27B",
       "provider": "Qwen (Alibaba)",
-      "inputPrice": 0.32,
+      "inputPrice": 0.45,
       "outputPrice": 3.2,
       "contextLength": 262144,
-      "maxOutputTokens": 81920,
+      "maxOutputTokens": 32768,
       "created": "2026-04-27",
       "modality": "text+image+video->text",
-      "description": "Qwen3.6 27B is a dense 27-billion-parameter language model from the Qwen Team at Alibaba, released in April 2026."
+      "description": "Qwen3.6 27B is a dense 27-billion-parameter language model from the Qwen Team at Alibaba, released in April 2026.",
+      "variants": [
+        {
+          "type": "tee",
+          "id": "qwen/qwen3.6-27b:tee",
+          "inputPrice": 0.31,
+          "outputPrice": 3.04
+        }
+      ]
     },
     {
       "id": "qwen/qwen3.6-35b-a3b",
       "name": "Qwen3.6 35B A3B",
       "provider": "Qwen (Alibaba)",
-      "inputPrice": 0.05,
-      "outputPrice": 0.7,
+      "inputPrice": 0.12,
+      "outputPrice": 0.9,
       "contextLength": 262144,
-      "maxOutputTokens": 235929,
+      "maxOutputTokens": 65536,
       "created": "2026-04-27",
       "modality": "text+image+video->text",
       "description": "Qwen3.6-35B-A3B is an open-weight multimodal model from Alibaba Cloud with 35 billion total parameters and 3 billion active parameters per token."
@@ -1314,8 +1598,8 @@
       "id": "deepseek/deepseek-v4-pro",
       "name": "DeepSeek V4 Pro 0423",
       "provider": "DeepSeek",
-      "inputPrice": 0.9,
-      "outputPrice": 1.5,
+      "inputPrice": 0.89,
+      "outputPrice": 1.5069,
       "contextLength": 1048576,
       "maxOutputTokens": 393216,
       "created": "2026-04-24",
@@ -1358,25 +1642,41 @@
       "id": "google/gemma-4-26b-a4b-it",
       "name": "Gemma 4 26B A4B ",
       "provider": "Google",
-      "inputPrice": 0.09,
-      "outputPrice": 0.3,
+      "inputPrice": 0.0562,
+      "outputPrice": 0.1688,
       "contextLength": 262144,
       "maxOutputTokens": 235929,
       "created": "2026-04-03",
       "modality": "text+image+video->text",
-      "description": "Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind."
+      "description": "Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind.",
+      "variants": [
+        {
+          "type": "tee",
+          "id": "google/gemma-4-26b-a4b-it:tee",
+          "inputPrice": 0.032,
+          "outputPrice": 0.117
+        }
+      ]
     },
     {
       "id": "google/gemma-4-31b-it",
       "name": "Gemma 4 31B",
       "provider": "Google",
-      "inputPrice": 0.2,
-      "outputPrice": 0.4,
+      "inputPrice": 0.086,
+      "outputPrice": 0.144,
       "contextLength": 262144,
       "maxOutputTokens": 16384,
       "created": "2026-04-03",
       "modality": "text+image+video->text",
-      "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output."
+      "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output.",
+      "variants": [
+        {
+          "type": "tee",
+          "id": "google/gemma-4-31b-it:tee",
+          "inputPrice": 0.095,
+          "outputPrice": 0.29
+        }
+      ]
     },
     {
       "id": "qwen/qwen3.6-plus",
@@ -1448,7 +1748,15 @@
       "maxOutputTokens": 209715,
       "created": "2026-03-17",
       "modality": "text+image->text",
-      "description": "Mistral Small 4 is the next major release in the Mistral Small family, unifying the capabilities of several flagship Mistral models into a single system."
+      "description": "Mistral Small 4 is the next major release in the Mistral Small family, unifying the capabilities of several flagship Mistral models into a single system.",
+      "variants": [
+        {
+          "type": "batch",
+          "id": "mistralai/mistral-small-2603:batch",
+          "inputPrice": 0.075,
+          "outputPrice": 0.3
+        }
+      ]
     },
     {
       "id": "openai/gpt-5.4-mini",
@@ -1494,10 +1802,10 @@
       "id": "qwen/qwen3.5-9b",
       "name": "Qwen3.5-9B",
       "provider": "Qwen (Alibaba)",
-      "inputPrice": 0.17,
-      "outputPrice": 0.25,
+      "inputPrice": 0.085,
+      "outputPrice": 0.125,
       "contextLength": 262144,
-      "maxOutputTokens": 235929,
+      "maxOutputTokens": 40960,
       "created": "2026-03-10",
       "modality": "text+image+video->text",
       "description": "Qwen3.5-9B is a multimodal foundation model from the Qwen3.5 family, designed to deliver strong reasoning, coding, and visual understanding in an efficient 9B-parameter architectu…"
@@ -1600,7 +1908,15 @@
       "maxOutputTokens": 81920,
       "created": "2026-02-26",
       "modality": "text+image+video->text",
-      "description": "The Qwen3.5 27B native vision-language Dense model incorporates a linear attention mechanism, delivering fast response times while balancing inference speed and performance."
+      "description": "The Qwen3.5 27B native vision-language Dense model incorporates a linear attention mechanism, delivering fast response times while balancing inference speed and performance.",
+      "variants": [
+        {
+          "type": "tee",
+          "id": "qwen/qwen3.5-27b:tee",
+          "inputPrice": 0.225,
+          "outputPrice": 1.88
+        }
+      ]
     },
     {
       "id": "qwen/qwen3.5-35b-a3b",
@@ -1682,10 +1998,10 @@
       "id": "qwen/qwen3.5-397b-a17b",
       "name": "Qwen3.5 397B A17B",
       "provider": "Qwen (Alibaba)",
-      "inputPrice": 0.45,
-      "outputPrice": 3,
+      "inputPrice": 0.5,
+      "outputPrice": 3.6,
       "contextLength": 262144,
-      "maxOutputTokens": 81920,
+      "maxOutputTokens": 235929,
       "created": "2026-02-16",
       "modality": "text+image+video->text",
       "description": "The Qwen3.5 series 397B-A17B native vision-language model is built on a hybrid architecture that integrates a linear attention mechanism with a sparse mixture-of-experts model, ac…"
@@ -1732,7 +2048,15 @@
       "maxOutputTokens": 235929,
       "created": "2026-02-04",
       "modality": "text->text",
-      "description": "Qwen3-Coder-Next is an open-weight causal language model optimized for coding agents and local development workflows."
+      "description": "Qwen3-Coder-Next is an open-weight causal language model optimized for coding agents and local development workflows.",
+      "variants": [
+        {
+          "type": "tee",
+          "id": "qwen/qwen3-coder-next:tee",
+          "inputPrice": 0.11,
+          "outputPrice": 0.8
+        }
+      ]
     },
     {
       "id": "openai/gpt-audio",
@@ -1843,18 +2167,6 @@
       ]
     },
     {
-      "id": "mistralai/devstral-2512",
-      "name": "Devstral 2 2512",
-      "provider": "Mistral",
-      "inputPrice": 0.4,
-      "outputPrice": 2,
-      "contextLength": 262144,
-      "maxOutputTokens": 209715,
-      "created": "2025-12-09",
-      "modality": "text+file->text",
-      "description": "Devstral 2 is a state-of-the-art open-source model by Mistral AI specializing in agentic coding."
-    },
-    {
       "id": "openai/gpt-5.1-codex-max",
       "name": "GPT-5.1-Codex-Max",
       "provider": "OpenAI",
@@ -1900,7 +2212,15 @@
       "maxOutputTokens": 209715,
       "created": "2025-12-02",
       "modality": "text+image->text",
-      "description": "A balanced model in the Ministral 3 family, Ministral 3 8B is a powerful, efficient tiny language model with vision capabilities."
+      "description": "A balanced model in the Ministral 3 family, Ministral 3 8B is a powerful, efficient tiny language model with vision capabilities.",
+      "variants": [
+        {
+          "type": "batch",
+          "id": "mistralai/ministral-8b-2512:batch",
+          "inputPrice": 0.075,
+          "outputPrice": 0.075
+        }
+      ]
     },
     {
       "id": "mistralai/mistral-large-2512",
@@ -1912,7 +2232,15 @@
       "maxOutputTokens": 209715,
       "created": "2025-12-02",
       "modality": "text+image+file->text",
-      "description": "Mistral Large 3 2512 is Mistral’s most capable model to date, featuring a sparse mixture-of-experts architecture with 41B active parameters (675B total), and released under the Ap…"
+      "description": "Mistral Large 3 2512 is Mistral’s most capable model to date, featuring a sparse mixture-of-experts architecture with 41B active parameters (675B total), and released under the Ap…",
+      "variants": [
+        {
+          "type": "batch",
+          "id": "mistralai/mistral-large-2512:batch",
+          "inputPrice": 0.25,
+          "outputPrice": 0.75
+        }
+      ]
     },
     {
       "id": "deepseek/deepseek-v3.2",
@@ -1924,7 +2252,15 @@
       "maxOutputTokens": 147456,
       "created": "2025-12-01",
       "modality": "text->text",
-      "description": "DeepSeek-V3.2 is a large language model designed to harmonize high computational efficiency with strong reasoning and agentic tool-use performance."
+      "description": "DeepSeek-V3.2 is a large language model designed to harmonize high computational efficiency with strong reasoning and agentic tool-use performance.",
+      "variants": [
+        {
+          "type": "tee",
+          "id": "deepseek/deepseek-v3.2:tee",
+          "inputPrice": 1.42,
+          "outputPrice": 4.7
+        }
+      ]
     },
     {
       "id": "anthropic/claude-opus-4.5",
@@ -2018,8 +2354,8 @@
       "id": "openai/gpt-oss-safeguard-20b",
       "name": "gpt-oss-safeguard-20b",
       "provider": "OpenAI",
-      "inputPrice": 0.075,
-      "outputPrice": 0.3,
+      "inputPrice": 0.17,
+      "outputPrice": 0.36,
       "contextLength": 131072,
       "maxOutputTokens": 65536,
       "created": "2025-10-30",
@@ -2047,18 +2383,6 @@
       ]
     },
     {
-      "id": "openai/gpt-5-image-mini",
-      "name": "GPT-5 Image Mini",
-      "provider": "OpenAI",
-      "inputPrice": 2.5,
-      "outputPrice": 2,
-      "contextLength": 400000,
-      "maxOutputTokens": 128000,
-      "created": "2025-10-16",
-      "modality": "text+image+file->text+image",
-      "description": "GPT-5 Image Mini combines OpenAI's advanced language capabilities, powered by GPT-5 Mini, with GPT Image 1 Mini for efficient image generation."
-    },
-    {
       "id": "qwen/qwen3-vl-8b-instruct",
       "name": "Qwen3 VL 8B Instruct",
       "provider": "Qwen (Alibaba)",
@@ -2069,18 +2393,6 @@
       "created": "2025-10-15",
       "modality": "text+image->text",
       "description": "Qwen3-VL-8B-Instruct is a multimodal vision-language model from the Qwen3-VL series, built for high-fidelity understanding and reasoning across text, images, and video."
-    },
-    {
-      "id": "openai/gpt-5-image",
-      "name": "GPT-5 Image",
-      "provider": "OpenAI",
-      "inputPrice": 10,
-      "outputPrice": 10,
-      "contextLength": 400000,
-      "maxOutputTokens": 128000,
-      "created": "2025-10-14",
-      "modality": "text+image+file->text+image",
-      "description": "GPT-5 Image combines OpenAI's GPT-5 model with state-of-the-art image generation capabilities."
     },
     {
       "id": "google/gemini-2.5-flash-image",
@@ -2095,26 +2407,6 @@
       "description": "Gemini 2.5 Flash Image, a.k.a."
     },
     {
-      "id": "openai/gpt-5-pro",
-      "name": "GPT-5 Pro",
-      "provider": "OpenAI",
-      "inputPrice": 15,
-      "outputPrice": 120,
-      "contextLength": 400000,
-      "maxOutputTokens": 128000,
-      "created": "2025-10-07",
-      "modality": "text+image+file->text",
-      "description": "GPT-5 Pro is OpenAI’s most advanced model, offering major improvements in reasoning, code quality, and user experience.",
-      "variants": [
-        {
-          "type": "batch",
-          "id": "openai/gpt-5-pro:batch",
-          "inputPrice": 7.5,
-          "outputPrice": 60
-        }
-      ]
-    },
-    {
       "id": "qwen/qwen3-vl-30b-a3b-instruct",
       "name": "Qwen3 VL 30B A3B Instruct",
       "provider": "Qwen (Alibaba)",
@@ -2124,7 +2416,15 @@
       "maxOutputTokens": 16384,
       "created": "2025-10-07",
       "modality": "text+image->text",
-      "description": "Qwen3-VL-30B-A3B-Instruct is a multimodal model that unifies strong text generation with visual understanding for images and videos."
+      "description": "Qwen3-VL-30B-A3B-Instruct is a multimodal model that unifies strong text generation with visual understanding for images and videos.",
+      "variants": [
+        {
+          "type": "tee",
+          "id": "qwen/qwen3-vl-30b-a3b-instruct:tee",
+          "inputPrice": 0.17,
+          "outputPrice": 0.65
+        }
+      ]
     },
     {
       "id": "anthropic/claude-sonnet-4.5",
@@ -2136,15 +2436,7 @@
       "maxOutputTokens": 64000,
       "created": "2025-09-30",
       "modality": "text+image+file->text",
-      "description": "Claude Sonnet 4.5 is Anthropic’s most advanced Sonnet model to date, optimized for real-world agents and coding workflows.",
-      "variants": [
-        {
-          "type": "batch",
-          "id": "anthropic/claude-sonnet-4.5:batch",
-          "inputPrice": 1.5,
-          "outputPrice": 7.5
-        }
-      ]
+      "description": "Claude Sonnet 4.5 is Anthropic’s most advanced Sonnet model to date, optimized for real-world agents and coding workflows."
     },
     {
       "id": "deepseek/deepseek-v3.2-exp",
@@ -2165,7 +2457,7 @@
       "inputPrice": 0.21,
       "outputPrice": 1.9,
       "contextLength": 262144,
-      "maxOutputTokens": 32768,
+      "maxOutputTokens": 235929,
       "created": "2025-09-24",
       "modality": "text+image->text",
       "description": "Qwen3-VL-235B-A22B Instruct is an open-weight multimodal model that unifies strong text generation with visual understanding across images and video."
@@ -2198,10 +2490,10 @@
       "id": "qwen/qwen3-next-80b-a3b-instruct",
       "name": "Qwen3 Next 80B A3B Instruct",
       "provider": "Qwen (Alibaba)",
-      "inputPrice": 0.1,
+      "inputPrice": 0.09,
       "outputPrice": 1.1,
       "contextLength": 262144,
-      "maxOutputTokens": 235929,
+      "maxOutputTokens": 16384,
       "created": "2025-09-12",
       "modality": "text->text",
       "description": "Qwen3-Next-80B-A3B-Instruct is an instruction-tuned chat model in the Qwen3-Next series optimized for fast, stable responses without “thinking” traces."
@@ -2219,18 +2511,6 @@
       "description": "DeepSeek-V3.1 is a large hybrid reasoning model (671B parameters, 37B active) that supports both thinking and non-thinking modes via prompt templates."
     },
     {
-      "id": "mistralai/mistral-medium-3.1",
-      "name": "Mistral Medium 3.1",
-      "provider": "Mistral",
-      "inputPrice": 0.44,
-      "outputPrice": 2.2,
-      "contextLength": 131072,
-      "maxOutputTokens": 104857,
-      "created": "2025-08-13",
-      "modality": "text+image+file->text",
-      "description": "Mistral Medium 3.1 is an updated version of Mistral Medium 3, which is a high-performance enterprise-grade language model designed to deliver frontier-level capabilities at signif…"
-    },
-    {
       "id": "openai/gpt-5",
       "name": "GPT-5",
       "provider": "OpenAI",
@@ -2240,15 +2520,7 @@
       "maxOutputTokens": 128000,
       "created": "2025-08-08",
       "modality": "text+image+file->text",
-      "description": "GPT-5 is OpenAI’s most advanced model, offering major improvements in reasoning, code quality, and user experience.",
-      "variants": [
-        {
-          "type": "batch",
-          "id": "openai/gpt-5:batch",
-          "inputPrice": 0.625,
-          "outputPrice": 5
-        }
-      ]
+      "description": "GPT-5 is OpenAI’s most advanced model, offering major improvements in reasoning, code quality, and user experience."
     },
     {
       "id": "openai/gpt-5-mini",
@@ -2257,18 +2529,10 @@
       "inputPrice": 0.25,
       "outputPrice": 2,
       "contextLength": 400000,
-      "maxOutputTokens": 128000,
+      "maxOutputTokens": 360000,
       "created": "2025-08-08",
       "modality": "text+image+file->text",
-      "description": "GPT-5 Mini is a compact version of GPT-5, designed to handle lighter-weight reasoning tasks.",
-      "variants": [
-        {
-          "type": "batch",
-          "id": "openai/gpt-5-mini:batch",
-          "inputPrice": 0.125,
-          "outputPrice": 1
-        }
-      ]
+      "description": "GPT-5 Mini is a compact version of GPT-5, designed to handle lighter-weight reasoning tasks."
     },
     {
       "id": "openai/gpt-5-nano",
@@ -2277,18 +2541,10 @@
       "inputPrice": 0.05,
       "outputPrice": 0.4,
       "contextLength": 400000,
-      "maxOutputTokens": 128000,
+      "maxOutputTokens": 360000,
       "created": "2025-08-08",
       "modality": "text+image+file->text",
-      "description": "GPT-5-Nano is the smallest and fastest variant in the GPT-5 system, optimized for developer tools, rapid interactions, and ultra-low latency environments.",
-      "variants": [
-        {
-          "type": "batch",
-          "id": "openai/gpt-5-nano:batch",
-          "inputPrice": 0.025,
-          "outputPrice": 0.2
-        }
-      ]
+      "description": "GPT-5-Nano is the smallest and fastest variant in the GPT-5 system, optimized for developer tools, rapid interactions, and ultra-low latency environments."
     },
     {
       "id": "anthropic/claude-opus-4.1",
@@ -2314,8 +2570,8 @@
       "id": "openai/gpt-oss-120b",
       "name": "gpt-oss-120b",
       "provider": "OpenAI",
-      "inputPrice": 0.05,
-      "outputPrice": 0.25,
+      "inputPrice": 0.09,
+      "outputPrice": 0.36,
       "contextLength": 131072,
       "maxOutputTokens": 117964,
       "created": "2025-08-06",
@@ -2327,6 +2583,12 @@
           "id": "openai/gpt-oss-120b:batch",
           "inputPrice": 0.0296,
           "outputPrice": 0.136
+        },
+        {
+          "type": "tee",
+          "id": "openai/gpt-oss-120b:tee",
+          "inputPrice": 0.12,
+          "outputPrice": 0.5
         }
       ]
     },
@@ -2360,14 +2622,22 @@
       "maxOutputTokens": 204800,
       "created": "2025-08-02",
       "modality": "text+file->text",
-      "description": "Mistral's cutting-edge language model for coding released end of July 2025."
+      "description": "Mistral's cutting-edge language model for coding released end of July 2025.",
+      "variants": [
+        {
+          "type": "batch",
+          "id": "mistralai/codestral-2508:batch",
+          "inputPrice": 0.15,
+          "outputPrice": 0.45
+        }
+      ]
     },
     {
       "id": "qwen/qwen3-coder-30b-a3b-instruct",
       "name": "Qwen3 Coder 30B A3B Instruct",
       "provider": "Qwen (Alibaba)",
-      "inputPrice": 0.07,
-      "outputPrice": 0.28,
+      "inputPrice": 0.15,
+      "outputPrice": 0.6,
       "contextLength": 262144,
       "maxOutputTokens": 235929,
       "created": "2025-07-31",
@@ -2378,25 +2648,21 @@
       "id": "qwen/qwen3-30b-a3b-instruct-2507",
       "name": "Qwen3 30B A3B Instruct 2507",
       "provider": "Qwen (Alibaba)",
-      "inputPrice": 0.1,
+      "inputPrice": 0.09,
       "outputPrice": 0.3,
       "contextLength": 262144,
       "maxOutputTokens": 235929,
       "created": "2025-07-30",
       "modality": "text->text",
-      "description": "Qwen3-30B-A3B-Instruct-2507 is a 30.5B-parameter mixture-of-experts language model from Qwen, with 3.3B active parameters per inference."
-    },
-    {
-      "id": "qwen/qwen3-235b-a22b-thinking-2507",
-      "name": "Qwen3 235B A22B Thinking 2507",
-      "provider": "Qwen (Alibaba)",
-      "inputPrice": 0.45,
-      "outputPrice": 3.5,
-      "contextLength": 128000,
-      "maxOutputTokens": 16384,
-      "created": "2025-07-25",
-      "modality": "text->text",
-      "description": "Qwen3-235B-A22B-Thinking-2507 is a high-performance, open-weight Mixture-of-Experts (MoE) language model optimized for complex reasoning tasks."
+      "description": "Qwen3-30B-A3B-Instruct-2507 is a 30.5B-parameter mixture-of-experts language model from Qwen, with 3.3B active parameters per inference.",
+      "variants": [
+        {
+          "type": "tee",
+          "id": "qwen/qwen3-30b-a3b-instruct-2507:tee",
+          "inputPrice": 0.1,
+          "outputPrice": 0.32
+        }
+      ]
     },
     {
       "id": "google/gemini-2.5-flash-lite",
@@ -2429,7 +2695,7 @@
       "inputPrice": 0.14,
       "outputPrice": 0.8,
       "contextLength": 262144,
-      "maxOutputTokens": 117964,
+      "maxOutputTokens": 235929,
       "created": "2025-07-22",
       "modality": "text->text",
       "description": "Qwen3-235B-A22B-Instruct-2507 is a multilingual, instruction-tuned mixture-of-experts language model based on the Qwen3-235B architecture, with 22B active parameters per forward p…"
@@ -2440,47 +2706,11 @@
       "provider": "Mistral",
       "inputPrice": 0.075,
       "outputPrice": 0.2,
-      "contextLength": 256000,
+      "contextLength": 131072,
       "maxOutputTokens": 16384,
       "created": "2025-06-21",
       "modality": "text+image->text",
       "description": "Mistral-Small-3.2-24B-Instruct-2506 is an updated 24B parameter model from Mistral optimized for instruction following, repetition reduction, and improved function calling."
-    },
-    {
-      "id": "google/gemini-2.5-flash",
-      "name": "Gemini 2.5 Flash",
-      "provider": "Google",
-      "inputPrice": 0.3,
-      "outputPrice": 2.5,
-      "contextLength": 1048576,
-      "maxOutputTokens": 65535,
-      "created": "2025-06-18",
-      "modality": "text+image+file+audio+video->text",
-      "description": "Gemini 2.5 Flash is Google's state-of-the-art workhorse model, specifically designed for advanced reasoning, coding, mathematics, and scientific tasks."
-    },
-    {
-      "id": "google/gemini-2.5-pro",
-      "name": "Gemini 2.5 Pro",
-      "provider": "Google",
-      "inputPrice": 1.25,
-      "outputPrice": 10,
-      "contextLength": 1048576,
-      "maxOutputTokens": 65536,
-      "created": "2025-06-17",
-      "modality": "text+image+file+audio+video->text",
-      "description": "Gemini 2.5 Pro is Google’s state-of-the-art AI model designed for advanced reasoning, coding, mathematics, and scientific tasks."
-    },
-    {
-      "id": "openai/o3-pro",
-      "name": "o3 Pro",
-      "provider": "OpenAI",
-      "inputPrice": 20,
-      "outputPrice": 80,
-      "contextLength": 200000,
-      "maxOutputTokens": 100000,
-      "created": "2025-06-11",
-      "modality": "text+image+file->text",
-      "description": "The o-series of models are trained with reinforcement learning to think before they answer and perform complex reasoning."
     },
     {
       "id": "google/gemini-2.5-pro-preview",
@@ -2498,25 +2728,13 @@
       "id": "deepseek/deepseek-r1-0528",
       "name": "R1 0528",
       "provider": "DeepSeek",
-      "inputPrice": 0.571,
-      "outputPrice": 2.286,
+      "inputPrice": 0.5,
+      "outputPrice": 2.15,
       "contextLength": 163840,
-      "maxOutputTokens": 32000,
+      "maxOutputTokens": 32768,
       "created": "2025-05-29",
       "modality": "text->text",
       "description": "May 28th update to the original DeepSeek R1 Performance on par with OpenAI o1, but open-sourced and with fully open reasoning tokens."
-    },
-    {
-      "id": "mistralai/mistral-medium-3",
-      "name": "Mistral Medium 3",
-      "provider": "Mistral",
-      "inputPrice": 0.44,
-      "outputPrice": 2.2,
-      "contextLength": 131072,
-      "maxOutputTokens": 104857,
-      "created": "2025-05-07",
-      "modality": "text+image+file->text",
-      "description": "Mistral Medium 3 is a high-performance enterprise-grade language model designed to deliver frontier-level capabilities at significantly reduced operational cost."
     },
     {
       "id": "meta-llama/llama-guard-4-12b",
@@ -2565,38 +2783,6 @@
       "created": "2025-04-29",
       "modality": "text->text",
       "description": "Qwen3-32B is a dense 32.8B parameter causal language model from the Qwen3 series, optimized for both complex reasoning and efficient dialogue."
-    },
-    {
-      "id": "openai/o3",
-      "name": "o3",
-      "provider": "OpenAI",
-      "inputPrice": 2,
-      "outputPrice": 8,
-      "contextLength": 200000,
-      "maxOutputTokens": 100000,
-      "created": "2025-04-17",
-      "modality": "text+image+file->text",
-      "description": "o3 is a well-rounded and powerful model across domains.",
-      "variants": [
-        {
-          "type": "batch",
-          "id": "openai/o3:batch",
-          "inputPrice": 1,
-          "outputPrice": 4
-        }
-      ]
-    },
-    {
-      "id": "openai/o4-mini:batch",
-      "name": "o4 Mini (batch)",
-      "provider": "OpenAI",
-      "inputPrice": 0.55,
-      "outputPrice": 2.2,
-      "contextLength": 200000,
-      "maxOutputTokens": 100000,
-      "created": "2025-04-17",
-      "modality": "text+image+file->text",
-      "description": "OpenAI o4-mini is a compact reasoning model in the o-series, optimized for fast, cost-efficient performance while retaining strong multimodal and agentic capabilities."
     },
     {
       "id": "openai/gpt-4.1",
@@ -2648,15 +2834,7 @@
       "maxOutputTokens": 942818,
       "created": "2025-04-15",
       "modality": "text+image+file->text",
-      "description": "For tasks that demand low latency, GPT‑4.1 nano is the fastest and cheapest model in the GPT-4.1 series.",
-      "variants": [
-        {
-          "type": "batch",
-          "id": "openai/gpt-4.1-nano:batch",
-          "inputPrice": 0.05,
-          "outputPrice": 0.2
-        }
-      ]
+      "description": "For tasks that demand low latency, GPT‑4.1 nano is the fastest and cheapest model in the GPT-4.1 series."
     },
     {
       "id": "meta-llama/llama-4-maverick",
@@ -2722,10 +2900,10 @@
       "id": "google/gemma-3-4b-it",
       "name": "Gemma 3 4B",
       "provider": "Google",
-      "inputPrice": 0.04,
-      "outputPrice": 0.05,
+      "inputPrice": 0.05,
+      "outputPrice": 0.1,
       "contextLength": 131072,
-      "maxOutputTokens": 117964,
+      "maxOutputTokens": 16384,
       "created": "2025-03-14",
       "modality": "text+image->text",
       "description": "Gemma 3 introduces multimodality, supporting vision-language input and text outputs."
@@ -2735,36 +2913,12 @@
       "name": "Gemma 3 27B",
       "provider": "Google",
       "inputPrice": 0.08,
-      "outputPrice": 0.16,
+      "outputPrice": 0.45,
       "contextLength": 131072,
-      "maxOutputTokens": 16384,
+      "maxOutputTokens": 117964,
       "created": "2025-03-12",
       "modality": "text+image->text",
       "description": "Gemma 3 introduces multimodality, supporting vision-language input and text outputs."
-    },
-    {
-      "id": "mistralai/mistral-saba",
-      "name": "Saba",
-      "provider": "Mistral",
-      "inputPrice": 0.2,
-      "outputPrice": 0.6,
-      "contextLength": 32768,
-      "maxOutputTokens": 26214,
-      "created": "2025-02-17",
-      "modality": "text+file->text",
-      "description": "Mistral Saba is a 24B-parameter language model specifically designed for the Middle East and South Asia, delivering accurate and contextually relevant responses while maintaining…"
-    },
-    {
-      "id": "openai/o3-mini:batch",
-      "name": "o3 Mini (batch)",
-      "provider": "OpenAI",
-      "inputPrice": 0.55,
-      "outputPrice": 2.2,
-      "contextLength": 200000,
-      "maxOutputTokens": 100000,
-      "created": "2025-02-01",
-      "modality": "text+file->text",
-      "description": "OpenAI o3-mini is a cost-efficient language model optimized for STEM reasoning tasks, particularly excelling in science, mathematics, and coding."
     },
     {
       "id": "qwen/qwen-plus",
@@ -2818,10 +2972,10 @@
       "id": "meta-llama/llama-3.3-70b-instruct",
       "name": "Llama 3.3 70B Instruct",
       "provider": "Meta",
-      "inputPrice": 0.71,
-      "outputPrice": 0.71,
+      "inputPrice": 0.59,
+      "outputPrice": 0.79,
       "contextLength": 131072,
-      "maxOutputTokens": 115200,
+      "maxOutputTokens": 32768,
       "created": "2024-12-07",
       "modality": "text->text",
       "description": "The Meta Llama 3.3 multilingual large language model (LLM) is a pretrained and instruction tuned generative model in 70B (text in/text out)."
@@ -2837,18 +2991,6 @@
       "created": "2024-11-21",
       "modality": "text+image+file->text",
       "description": "The 2024-11-20 version of GPT-4o offers a leveled-up creative writing ability with more natural, engaging, and tailored writing to improve relevance & readability."
-    },
-    {
-      "id": "mistralai/mistral-large-2407",
-      "name": "Mistral Large 2407",
-      "provider": "Mistral",
-      "inputPrice": 2,
-      "outputPrice": 6,
-      "contextLength": 131072,
-      "maxOutputTokens": 104857,
-      "created": "2024-11-19",
-      "modality": "text+file->text",
-      "description": "This is Mistral AI's flagship model, Mistral Large 2 (version mistral-large-2407)."
     },
     {
       "id": "qwen/qwen-2.5-coder-32b-instruct",
@@ -2932,7 +3074,15 @@
       "maxOutputTokens": 16384,
       "created": "2024-07-19",
       "modality": "text->text",
-      "description": "A 12B parameter model with a 128k token context length built by Mistral in collaboration with NVIDIA."
+      "description": "A 12B parameter model with a 128k token context length built by Mistral in collaboration with NVIDIA.",
+      "variants": [
+        {
+          "type": "tee",
+          "id": "mistralai/mistral-nemo:tee",
+          "inputPrice": 0.03,
+          "outputPrice": 0.03
+        }
+      ]
     },
     {
       "id": "openai/gpt-4o-mini",
@@ -3009,78 +3159,6 @@
       "created": "2024-05-13",
       "modality": "text+image+file->text",
       "description": "GPT-4o (\"o\" for \"omni\") is OpenAI's latest AI model, supporting both text and image inputs with text outputs."
-    },
-    {
-      "id": "mistralai/mixtral-8x22b-instruct",
-      "name": "Mixtral 8x22B Instruct",
-      "provider": "Mistral",
-      "inputPrice": 2,
-      "outputPrice": 6,
-      "contextLength": 65536,
-      "maxOutputTokens": 52428,
-      "created": "2024-04-17",
-      "modality": "text+file->text",
-      "description": "Mistral's official instruct fine-tuned version of Mixtral 8x22B."
-    },
-    {
-      "id": "openai/gpt-4-turbo:batch",
-      "name": "GPT-4 Turbo (batch)",
-      "provider": "OpenAI",
-      "inputPrice": 5,
-      "outputPrice": 15,
-      "contextLength": 128000,
-      "maxOutputTokens": 4096,
-      "created": "2024-04-09",
-      "modality": "text+image->text",
-      "description": "The latest GPT-4 Turbo model with vision capabilities."
-    },
-    {
-      "id": "mistralai/mistral-large",
-      "name": "Mistral Large",
-      "provider": "Mistral",
-      "inputPrice": 2,
-      "outputPrice": 6,
-      "contextLength": 128000,
-      "maxOutputTokens": 102400,
-      "created": "2024-02-26",
-      "modality": "text+file->text",
-      "description": "This is Mistral AI's flagship model, Mistral Large 2 (version mistral-large-2407)."
-    },
-    {
-      "id": "openai/gpt-3.5-turbo-0613",
-      "name": "GPT-3.5 Turbo (older v0613)",
-      "provider": "OpenAI",
-      "inputPrice": 1,
-      "outputPrice": 2,
-      "contextLength": 4095,
-      "maxOutputTokens": 3685,
-      "created": "2024-01-25",
-      "modality": "text->text",
-      "description": "GPT-3.5 Turbo is OpenAI's fastest model."
-    },
-    {
-      "id": "openai/gpt-3.5-turbo-16k",
-      "name": "GPT-3.5 Turbo 16k",
-      "provider": "OpenAI",
-      "inputPrice": 3,
-      "outputPrice": 4,
-      "contextLength": 16385,
-      "maxOutputTokens": 4096,
-      "created": "2023-08-28",
-      "modality": "text->text",
-      "description": "This model offers four times the context length of gpt-3.5-turbo, allowing it to support approximately 20 pages of text in a single request at a higher cost."
-    },
-    {
-      "id": "openai/gpt-4",
-      "name": "GPT-4",
-      "provider": "OpenAI",
-      "inputPrice": 30,
-      "outputPrice": 60,
-      "contextLength": 8191,
-      "maxOutputTokens": 4096,
-      "created": "2023-05-28",
-      "modality": "text->text",
-      "description": "OpenAI's flagship model, GPT-4 is a large-scale multimodal language model capable of solving difficult problems with greater accuracy than previous models due to its broader gener…"
     }
   ]
 }
