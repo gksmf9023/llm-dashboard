@@ -196,6 +196,7 @@ h1, h2, h3 { line-height: 1.25; margin: 0; }
 }
 .field input:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: -1px; border-color: transparent; }
 .field-mobile-sort { display: none; }
+.sort-hint-mobile { display: none; }
 .check { display: inline-flex; align-items: center; gap: 8px; height: 40px; cursor: pointer; color: var(--text-2); }
 .check input { width: 16px; height: 16px; accent-color: var(--series-input); }
 .result-count { margin: 0 0 10px; color: var(--text-3); font-size: .85rem; }
@@ -251,6 +252,8 @@ h1, h2, h3 { line-height: 1.25; margin: 0; }
   .field { min-width: 0; flex: 1 1 140px; }
   .field-grow { flex-basis: 100%; }
   .field-mobile-sort { display: flex; }
+  .sort-hint-desktop { display: none; }
+  .sort-hint-mobile { display: inline; }
 
   .table-wrap { background: none; border: 0; box-shadow: none; overflow: visible; }
   .responsive-table thead { display: none; }
@@ -263,6 +266,7 @@ h1, h2, h3 { line-height: 1.25; margin: 0; }
   .responsive-table td { padding: 0; border: 0; text-align: left !important; white-space: normal; }
   .responsive-table td[data-label]::before { content: attr(data-label); display: block; font-size: .74rem; color: var(--text-3); }
   .responsive-table td.span-2 { grid-column: 1 / -1; }
+  .responsive-table td:not(.span-2):nth-child(odd of :not(.span-2)):last-child { grid-column: 1 / -1; }
   .responsive-table td.cell-model::before, .responsive-table td.cell-provider::before { display: none; }
   .responsive-table td.cell-model { order: -1; }
   .responsive-table td.cell-model .name { font-size: 1rem; }

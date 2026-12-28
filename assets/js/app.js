@@ -6,6 +6,11 @@
   var LATEST_COUNT = 8;
   var PAGE_SIZE = window.matchMedia && matchMedia('(max-width: 720px)').matches ? 20 : 60;
   var NEW_DAYS = 30;
+  var EXCLUDED_VARIANT_RE = /:(batch|tee)$/;
+
+  function isExcludedVariant(model) {
+    return Boolean(model && typeof model.id === 'string' && EXCLUDED_VARIANT_RE.test(model.id));
+  }
 
   var state = {
     models: [],
@@ -62,8 +67,9 @@
     Promise.allSettled([loadJson('data/models.json'), loadJson('data/meta.json'), loadJson('data/benchmarks.json')])
       .then(function (res) {
         var errors = [];
-        if (res[0].status === 'fulfilled' && Array.isArray(res[0].value.models)) state.models = res[0].value.models;
-        else errors.push('모델 데이터');
+        if (res[0].status === 'fulfilled' && Array.isArray(res[0].value.models)) {
+          state.models = res[0].value.models.filter(function (m) { return !isExcludedVariant(m); });
+        } else errors.push('모델 데이터');
         if (res[1].status === 'fulfilled') state.meta = res[1].value; else errors.push('메타 정보');
         if (res[2].status === 'fulfilled') state.bench = res[2].value; else errors.push('벤치마크 데이터');
 
@@ -283,10 +289,18 @@
 
   var lastChartKey = '';
   function renderChart() {
+    var legend = $('chart-legend');
     if (!window.Chart) {
-      if (document.readyState === 'complete') { $('chart-fallback').hidden = false; $('chart-box').hidden = true; }
+      if (document.readyState === 'complete') {
+        $('chart-fallback').hidden = false;
+        $('chart-box').hidden = true;
+        if (legend) legend.hidden = true;
+      }
       return;
     }
+    $('chart-fallback').hidden = true;
+    $('chart-box').hidden = false;
+    if (legend) legend.hidden = false;
     var models = chartModels();
     var mobile = window.innerWidth <= 720;
     var key = [models.length, $('chart-per-provider').value, $('chart-sort').value, $('chart-log').checked, effectiveTheme(), mobile].join('|');
@@ -374,6 +388,7 @@
         var scores = e.scores || {};
         var url = safeUrl(e.sourceUrl);
         var price = state.models.find(function (m) { return m.id === e.modelId; });
+        var oddScores = defs.length % 2 === 1;
         return '<tr>' +
           '<td class="cell-model span-2" data-label="모델"><span class="name">' + esc(e.modelName || e.modelId) + '</span>' +
             '<span class="model-id">' + (e.provider ? esc(e.provider) + ' · ' : '') + esc(e.modelId || '') + '</span>' +
@@ -381,10 +396,11 @@
           '</td>' +
           '<td class="bench-summary span-2" data-label="설명">' + esc(e.summary || '') +
             (e.note ? '<div class="muted" style="font-size:.78rem">' + esc(e.note) + '</div>' : '') + '</td>' +
-          defs.map(function (d) {
+          defs.map(function (d, idx) {
             var v = scores[d.key];
             var has = typeof v === 'number' && isFinite(v);
-            return '<td class="num" data-label="' + esc(d.name) + '">' +
+            var spanCls = (oddScores && idx === defs.length - 1) ? ' span-2' : '';
+            return '<td class="num' + spanCls + '" data-label="' + esc(d.name) + '">' +
               (has ? esc(v.toLocaleString('en-US', { maximumFractionDigits: 1 })) + (d.unit ? esc(d.unit) : '') : '<span class="score-empty" title="미입력">–</span>') +
               '</td>';
           }).join('') +
