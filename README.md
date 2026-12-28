@@ -89,28 +89,28 @@ scripts/fixtures/              # 오프라인 테스트용 샘플 API 응답
 
 ```jsonc
 {
-  "updatedAt": "2026-11-20",            // 이 파일을 마지막으로 고친 날짜
+  "updatedAt": "2026-12-28",            // 이 파일을 마지막으로 고친 날짜
   "benchmarks": [                        // 표의 점수 열 정의
-    { "key": "gpqa", "name": "GPQA Diamond", "description": "대학원 수준 과학 문제 (정답률 %)", "unit": "%", "url": "https://arxiv.org/abs/2311.12022" }
+    { "key": "tbench41", "name": "Terminal-Bench 4.1", "description": "터미널 환경의 에이전트 작업·코딩 해결률 (%)", "unit": "%", "url": "https://www.tbench.ai/" }
   ],
   "entries": [                           // 모델별 행
     {
-      "modelId": "openai/gpt-5",         // models.json의 id와 같으면 가격도 함께 표시됨
-      "modelName": "GPT-5",
-      "provider": "OpenAI",
+      "modelId": "anthropic/claude-opus-5.6", // models.json의 id와 같으면 가격도 함께 표시됨
+      "modelName": "Claude Opus 5.6",
+      "provider": "Anthropic",
       "summary": "한 줄 설명",
-      "scores": { "gpqa": null },        // 확인된 숫자만 입력, 모르면 null
+      "scores": { "tbench41": 73.0 },    // 확인된 숫자만 입력, 모르면 null
       "sourceUrl": "https://…",          // 점수를 확인한 출처 (필수)
-      "asOf": "2026-11-20",              // 출처 기준 날짜 (YYYY-MM-DD)
+      "asOf": "2026-12-21",              // 출처 기준 날짜 (YYYY-MM-DD)
       "note": ""                         // 비고 (선택)
     }
   ]
 }
 ```
 
-- **점수 입력**: `"gpqa": null` → 확인한 숫자로 바꿉니다(따옴표 없이 숫자, `%` 기호 없이). 화면에는 `unit` 이 붙어 표시됩니다.
+- **점수 입력**: `"tbench41": null` → 확인한 숫자로 바꿉니다(따옴표 없이 숫자, `%` 기호 없이). 화면에는 `unit` 이 붙어 표시됩니다.
 - **확실하지 않은 수치는 넣지 말고 `null`** 로 두세요. 화면에는 `–` 로 표시됩니다.
-- 현재 들어 있는 점수는 제공사 공식 발표 자료에서 가져온 값입니다. 제공사마다 발표하는 벤치마크가 달라 빈칸이 있습니다. 다른 회사 모델의 점수를 비교 수치로 가져온 경우(예: Anthropic 발표 자료 속 GPT-6 Astra 수치)는 `note` 에 그 사실을 적어 두었습니다.
+- 현재 들어 있는 점수는 각 제공사의 공식 발표 자료에서 확인한 값(Terminal-Bench 4.1, Terminal-Bench-Science 0.1)이며, 하네스·추론 강도 등 측정 조건이 모델마다 다를 수 있다는 점을 `note` 에 적어 두었습니다. 공식 발표에서 확인되지 않은 항목은 `null`(빈칸)로 두었습니다.
 - 표에서 각 열의 최고점은 자동으로 "최고" 표시가 붙습니다(값이 2개 이상일 때).
 - **새 벤치마크 열 추가**: `benchmarks` 배열에 항목을 추가하고, 각 entry의 `scores` 에 같은 `key` 로 값을 넣습니다.
 - **새 모델 추가**: `entries` 배열에 객체를 하나 더 추가합니다. 앞 항목 뒤에 쉼표(`,`)를 빠뜨리지 않도록 주의하세요.

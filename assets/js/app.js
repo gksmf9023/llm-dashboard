@@ -349,10 +349,18 @@
 
   var lastChartKey = '';
   function renderChart(force) {
+    var legend = $('chart-legend');
     if (!window.Chart) {
-      if (document.readyState === 'complete') { $('chart-fallback').hidden = false; $('chart-box').hidden = true; }
+      if (document.readyState === 'complete') {
+        $('chart-fallback').hidden = false;
+        $('chart-box').hidden = true;
+        if (legend) legend.hidden = true;
+      }
       return;
     }
+    $('chart-fallback').hidden = true;
+    $('chart-box').hidden = false;
+    if (legend) legend.hidden = false;
     var models = chartModels();
     var mobile = window.innerWidth <= 720;
     var key = [models.length, state.chartPer, $('chart-sort').value, $('chart-log').checked, effectiveTheme(), mobile].join('|');
@@ -450,6 +458,7 @@
         var scores = e.scores || {};
         var url = safeUrl(e.sourceUrl);
         var price = state.models.find(function (m) { return m.id === e.modelId; });
+        var oddScores = defs.length % 2 === 1;
         return '<tr>' +
           '<td class="cell-model span-2" data-label="모델">' + (e.provider ? providerHtml(e.provider) : '') +
             '<span class="name" style="display:block;margin-top:2px">' + esc(e.modelName || e.modelId) + '</span>' +
@@ -457,14 +466,15 @@
           '</td>' +
           '<td class="bench-summary span-2" data-label="설명">' + esc(e.summary || '') +
             (e.note ? '<span class="bench-note">' + esc(e.note) + '</span>' : '') + '</td>' +
-          defs.map(function (d) {
+          defs.map(function (d, idx) {
             var v = scores[d.key];
+            var spanCls = (oddScores && idx === defs.length - 1) ? ' span-2' : '';
             if (!(typeof v === 'number' && isFinite(v))) {
-              return '<td class="num" data-label="' + esc(d.name) + '"><span class="score-empty" title="미입력">–</span></td>';
+              return '<td class="num' + spanCls + '" data-label="' + esc(d.name) + '"><span class="score-empty" title="미입력">–</span></td>';
             }
             var isBest = best[d.key] === v && entries.filter(function (x) { return x.scores && typeof x.scores[d.key] === 'number'; }).length > 1;
             var pct = d.unit === '%' ? Math.max(0, Math.min(100, v)) : 100 * v / best[d.key];
-            return '<td class="num" data-label="' + esc(d.name) + '"><span class="score' + (isBest ? ' is-best' : '') + '">' +
+            return '<td class="num' + spanCls + '" data-label="' + esc(d.name) + '"><span class="score' + (isBest ? ' is-best' : '') + '">' +
               '<span class="score-val">' + (isBest ? '<span class="best-chip">최고</span> ' : '') +
                 esc(v.toLocaleString('en-US', { maximumFractionDigits: 1 })) + (d.unit ? '<small>' + esc(d.unit) + '</small>' : '') + '</span>' +
               '<span class="meter" aria-hidden="true"><i style="width:' + pct.toFixed(1) + '%"></i></span>' +

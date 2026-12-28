@@ -1,126 +1,72 @@
 {
-  "_안내": "직접 관리하는 파일입니다. 점수는 공식 발표·논문·리더보드에서 확인한 값만 넣고, 모르면 null로 두세요. 항목마다 sourceUrl(출처)과 asOf(출처 기준 날짜, YYYY-MM-DD)를 채워주세요. 자세한 방법은 README.md 참고.",
-  "updatedAt": "2026-11-20",
+  "_안내": "직접 관리하는 파일입니다. 점수는 공식 발표·논문·리더보드에서 확인한 값만 넣고, 모르면 null로 두세요. 항목마다 sourceUrl(출처)과 asOf(기준 날짜, YYYY-MM-DD)를 채워주세요. 자세한 방법은 README.md 참고.",
+  "updatedAt": "2026-12-28",
   "benchmarks": [
     {
-      "key": "hle",
-      "name": "HLE (도구 사용)",
-      "description": "Humanity's Last Exam — 최고난도 전문 지식 문제, 도구 사용 허용 (%)",
+      "key": "tbench41",
+      "name": "Terminal-Bench 4.1",
+      "description": "터미널 환경의 에이전트 작업·코딩 해결률 (%)",
       "unit": "%",
-      "url": "https://lastexam.ai/"
+      "url": "https://www.tbench.ai/"
     },
     {
-      "key": "tbscience",
-      "name": "Terminal-Bench Science",
-      "description": "터미널 환경에서 과학 계산·연구 작업 수행 (%)",
+      "key": "tbenchscience",
+      "name": "Terminal-Bench-Science 0.1",
+      "description": "에이전트 기반 과학 연구 워크플로 해결률 (%)",
       "unit": "%",
-      "url": null
-    },
-    {
-      "key": "frontierswe",
-      "name": "FrontierSWE v2",
-      "description": "고난도 소프트웨어 엔지니어링 과제 (%)",
-      "unit": "%",
-      "url": null
-    },
-    {
-      "key": "gpqa",
-      "name": "GPQA Diamond",
-      "description": "대학원 수준 과학 문제, 도구 없이 (정답률 %)",
-      "unit": "%",
-      "url": "https://arxiv.org/abs/2311.12022"
+      "url": "https://www.tbench.ai/news/terminal-bench-science-0-1"
     }
   ],
   "entries": [
     {
-      "modelId": "anthropic/claude-fable-5.2",
-      "modelName": "Claude Fable 5.2",
+      "modelId": "anthropic/claude-opus-5.6",
+      "modelName": "Claude Opus 5.6",
       "provider": "Anthropic",
-      "summary": "Anthropic의 최상위 모델. 고난도 추론과 장시간 에이전트 작업용",
-      "scores": {
-        "hle": 74.2,
-        "tbscience": 74.6,
-        "frontierswe": 69.9,
-        "gpqa": null
-      },
-      "sourceUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-      "asOf": "2026-11-09",
-      "note": "Anthropic 공식 발표 수치(최고 effort 기준, 자체 측정)"
+      "summary": "장시간 에이전트 코딩·분석·시각 작업에 강한 Anthropic 플래그십 모델",
+      "scores": { "tbench41": 73.0, "tbenchscience": 79.3 },
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "asOf": "2026-12-21",
+      "note": "제공사 발표값 (하네스·추론 강도 등 측정 조건이 모델마다 다를 수 있음)"
     },
     {
-      "modelId": "anthropic/claude-opus-5.5",
-      "modelName": "Claude Opus 5.5",
-      "provider": "Anthropic",
-      "summary": "Anthropic Opus 계열 최신 모델",
-      "scores": {
-        "hle": 67.7,
-        "tbscience": 58.7,
-        "frontierswe": 62.3,
-        "gpqa": null
-      },
-      "sourceUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-      "asOf": "2026-11-09",
-      "note": "Claude Fable 5.2 발표 자료의 비교 수치"
-    },
-    {
-      "modelId": "openai/gpt-6-astra",
-      "modelName": "GPT-6 Astra",
+      "modelId": "openai/gpt-6.3-astra",
+      "modelName": "GPT-6.3 Astra",
       "provider": "OpenAI",
-      "summary": "OpenAI GPT-6 세대 최상위 모델",
-      "scores": {
-        "hle": 57.2,
-        "tbscience": 68.1,
-        "frontierswe": 65.5,
-        "gpqa": null
-      },
-      "sourceUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-      "asOf": "2026-11-09",
-      "note": "Anthropic이 Claude Fable 5.2 발표에서 측정·공개한 비교 수치 (OpenAI 공식 수치 아님)"
+      "summary": "복잡한 코딩·시각 설계·연구용 OpenAI 플래그십 추론 모델",
+      "scores": { "tbench41": 67.3, "tbenchscience": 78.9 },
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "asOf": "2026-12-11",
+      "note": "제공사 발표값 (하네스·추론 강도 등 측정 조건이 모델마다 다를 수 있음)"
     },
     {
-      "modelId": "google/gemini-4-carbon",
-      "modelName": "Gemini 4 Carbon",
+      "modelId": "google/gemini-4-neon",
+      "modelName": "Gemini 4 Neon",
       "provider": "Google",
-      "summary": "Google Gemini 4 계열 모델",
-      "scores": {
-        "hle": null,
-        "tbscience": 64.8,
-        "frontierswe": 61.2,
-        "gpqa": null
-      },
-      "sourceUrl": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
-      "asOf": "2026-11-09",
-      "note": "Anthropic이 Claude Fable 5.2 발표에서 측정·공개한 비교 수치 (Google 공식 수치 아님)"
+      "summary": "복잡한 코딩·분석 추론·엔터프라이즈 에이전트 워크플로용 Google 상위 모델",
+      "scores": { "tbench41": 65.2, "tbenchscience": 70.5 },
+      "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+      "asOf": "2026-11-18",
+      "note": "제공사 발표값 (하네스·추론 강도 등 측정 조건이 모델마다 다를 수 있음)"
     },
     {
-      "modelId": "openai/gpt-6.2-astra",
-      "modelName": "GPT-6.2 Astra",
-      "provider": "OpenAI",
-      "summary": "OpenAI GPT-6.2 시리즈의 플래그십 모델",
-      "scores": {
-        "hle": null,
-        "tbscience": null,
-        "frontierswe": null,
-        "gpqa": 97.0
-      },
-      "sourceUrl": "https://deploymentsafety.openai.com/gpt-6-2-astra-sol",
-      "asOf": "2026-11-20",
-      "note": "OpenAI GPT-6.2 시스템 카드 수치 (검색 인용으로 확인, 원문 재확인 권장)"
-    },
-    {
-      "modelId": "deepseek/deepseek-v4.1-flash",
-      "modelName": "DeepSeek V4.1 Flash",
+      "modelId": "deepseek/deepseek-v4.1-flash-1214",
+      "modelName": "DeepSeek V4.1 Flash 1214",
       "provider": "DeepSeek",
-      "summary": "가중치가 공개된 DeepSeek의 경량·저가 모델",
-      "scores": {
-        "hle": null,
-        "tbscience": null,
-        "frontierswe": null,
-        "gpqa": 90.9
-      },
-      "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash",
-      "asOf": "2026-11-20",
-      "note": "DeepSeek 모델 카드, Pass@1·최대 effort (검색 인용으로 확인, 원문 재확인 권장)"
+      "summary": "병렬 도구 호출과 에이전트 성능을 강화한 DeepSeek 오픈 웨이트 멀티모달 MoE 모델",
+      "scores": { "tbench41": 61.1, "tbenchscience": 46.5 },
+      "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "asOf": "2026-12-14",
+      "note": "제공사 발표값 (Claude Code 하네스 기준; 측정 조건이 모델마다 다를 수 있음)"
+    },
+    {
+      "modelId": "qwen/qwen4-max",
+      "modelName": "Qwen4 Max",
+      "provider": "Qwen (Alibaba)",
+      "summary": "2.4T 초희소 MoE 아키텍처와 1M 컨텍스트를 갖춘 Qwen4 플래그십 모델",
+      "scores": { "tbench41": null, "tbenchscience": null },
+      "sourceUrl": "https://qwen.ai/blog?id=qwen4-max",
+      "asOf": "2026-11-15",
+      "note": "제공사 발표값 기준 미확인 (하네스·추론 강도 등 측정 조건이 모델마다 다를 수 있음)"
     }
   ]
 }
