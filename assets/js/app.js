@@ -53,6 +53,56 @@
   function providerHtml(p) { return '<span class="provider" data-p="' + esc(p) + '">' + esc(p) + '</span>'; }
   function byNewest(a, b) { return String(b.created || '').localeCompare(String(a.created || '')); }
 
+  /* ---------- 과금 방식 판별 ---------- */
+  var NON_TOKEN_UNIT = '(?:song|clip|track|image|video|audio|second|sec|minute|min|request|generation|call|frame|unit|character|page|megapixel)s?';
+  var NON_ZERO_USD = '\\$\\s*(?:[1-9]\\d*(?:\\.\\d+)?|0?\\.\\d*[1-9]\\d*)(?![\\d.])';
+  var UNIT_PRICING_RE = new RegExp(
+    '(?:\\b(?:priced|billed|charged)\\s+(?:per\\s+' + NON_TOKEN_UNIT + '\\b|at\\s+' + NON_ZERO_USD +
+      '(?!\\s*(?:\\/|\\bper\\b)\\s*(?:\\d[\\d.,]*\\s*)?(?:(?:[kmb]|million|thousand)\\b\\s*)?tokens?\\b))|' +
+    NON_ZERO_USD + '\\s*(?:\\/|\\bper\\b)\\s*(?:\\d[\\d,]*\\s*)?' + NON_TOKEN_UNIT + '\\b)',
+    'i'
+  );
+
+  function hasNonTextOutput(modality) {
+    var s = String(modality || '');
+    var idx = s.indexOf('->');
+    if (idx < 0) return false;
+    return s.slice(idx + 2).split(/[+,]/).some(function (part) {
+      var t = part.trim().toLowerCase();
+      return t && t !== 'text';
+    });
+  }
+
+  // 본 모델 과금 방식 판별: 'non-token' (별도 요금) | 'free' (무료) | 'token' (토큰당 과금)
+  function pricingMode(m) {
+    if (!m) return 'token';
+    if (m.inputPrice === 0 && m.outputPrice === 0) {
+      if (m.id && /:free$/i.test(String(m.id))) return 'free';
+      if (hasNonTextOutput(m.modality) || UNIT_PRICING_RE.test(String(m.description || ''))) {
+        return 'non-token';
+      }
+      return 'free';
+    }
+    return 'token';
+  }
+  function isNonTokenPriced(m) { return pricingMode(m) === 'non-token'; }
+  function nonTokenPriceTitle(m) {
+    return m && m.description ? m.description : '토큰 외 별도 단위로 과금되는 모델입니다.';
+  }
+  function fmtModelPrice(m, field) {
+    return isNonTokenPriced(m) ? '별도 요금' : fmtPrice(m[field]);
+  }
+  function priceTitleAttr(m) {
+    return isNonTokenPriced(m) ? ' title="' + esc(nonTokenPriceTitle(m)) + '"' : '';
+  }
+  function benchPriceLine(m) {
+    if (!m) return '';
+    if (isNonTokenPriced(m)) {
+      return '<span class="model-id"' + priceTitleAttr(m) + '>별도 요금</span>';
+    }
+    return '<span class="model-id">입력 ' + fmtPrice(m.inputPrice) + ' · 출력 ' + fmtPrice(m.outputPrice) + ' /1M</span>';
+  }
+
   /* ---------- 변형(batch 등) ---------- */
   function variantLabel(v) { return VARIANT_LABEL[v.type] || v.type; }
   function variantBadges(m) {
@@ -203,6 +253,7 @@
     $('latest-cards').innerHTML = list.map(function (m) {
       var isNew = daysSince(m.created) <= NEW_DAYS;
       var badges = (isNew ? '<span class="badge badge-new">NEW</span>' : '') + variantBadges(m);
+      var priceTitle = priceTitleAttr(m);
       return '<article class="model-card" data-p="' + esc(m.provider) + '">' +
         '<div class="card-top">' +
           '<span class="card-who"><span class="avatar" aria-hidden="true">' + esc(m.provider.charAt(0)) + '</span>' + esc(m.provider) + '</span>' +
@@ -212,8 +263,8 @@
         (badges ? '<div class="badges">' + badges + '</div>' : '') +
         (m.description ? '<p class="desc" lang="en">' + esc(m.description) + '</p>' : '') +
         '<dl class="stats">' +
-          '<div><dt>입력 /1M</dt><dd>' + fmtPrice(m.inputPrice) + '</dd></div>' +
-          '<div><dt>출력 /1M</dt><dd>' + fmtPrice(m.outputPrice) + '</dd></div>' +
+          '<div><dt>입력 /1M</dt><dd' + priceTitle + '>' + esc(fmtModelPrice(m, 'inputPrice')) + '</dd></div>' +
+          '<div><dt>출력 /1M</dt><dd' + priceTitle + '>' + esc(fmtModelPrice(m, 'outputPrice')) + '</dd></div>' +
           '<div><dt>컨텍스트</dt><dd title="' + esc(fmtCtx(m.contextLength)) + ' 토큰">' + fmtCtxShort(m.contextLength) + '</dd></div>' +
         '</dl>' +
       '</article>';
@@ -274,10 +325,11 @@
 
   function compare(a, b, key, dir) {
     var va = a[key], vb = b[key];
-    var na = va === null || va === undefined || va === '';
-    var nb = vb === null || vb === undefined || vb === '';
+    var isPrice = key === 'inputPrice' || key === 'outputPrice';
+    var na = va === null || va === undefined || va === '' || (isPrice && isNonTokenPriced(a));
+    var nb = vb === null || vb === undefined || vb === '' || (isPrice && isNonTokenPriced(b));
     if (na && nb) return 0;
-    if (na) return 1; // 빈 값은 항상 뒤로
+    if (na) return 1; // 빈 값 및 별도 요금은 항상 뒤로
     if (nb) return -1;
     var r = typeof va === 'number' && typeof vb === 'number' ? va - vb : String(va).localeCompare(String(vb), 'ko');
     return dir === 'asc' ? r : -r;
@@ -303,12 +355,13 @@
     $('result-count').textContent = '총 ' + fmtInt(rows.length) + '개 모델' + (rows.length > state.limit ? ' 중 ' + fmtInt(state.limit) + '개 표시' : '');
     var shown = rows.slice(0, state.limit);
     $('price-tbody').innerHTML = shown.length ? shown.map(function (m) {
+      var priceTitle = priceTitleAttr(m);
       return '<tr>' +
         '<td class="cell-provider span-2" data-label="제공사">' + providerHtml(m.provider) + '</td>' +
         '<td class="cell-model span-2" data-label="모델명"><span class="name">' + esc(m.name) + '</span>' + variantBadges(m) +
           '<span class="model-id">' + esc(m.id) + '</span></td>' +
-        '<td class="num" data-label="입력가 (/1M)"><span class="price">' + fmtPrice(m.inputPrice) + '</span>' + variantPriceLine(m, 'inputPrice') + '</td>' +
-        '<td class="num" data-label="출력가 (/1M)"><span class="price">' + fmtPrice(m.outputPrice) + '</span>' + variantPriceLine(m, 'outputPrice') + '</td>' +
+        '<td class="num" data-label="입력가 (/1M)"><span class="price"' + priceTitle + '>' + esc(fmtModelPrice(m, 'inputPrice')) + '</span>' + variantPriceLine(m, 'inputPrice') + '</td>' +
+        '<td class="num" data-label="출력가 (/1M)"><span class="price"' + priceTitle + '>' + esc(fmtModelPrice(m, 'outputPrice')) + '</span>' + variantPriceLine(m, 'outputPrice') + '</td>' +
         '<td class="num" data-label="컨텍스트 (토큰)">' + fmtCtx(m.contextLength) + '</td>' +
         '<td class="num" data-label="등록일">' + esc(m.created || '–') + '</td>' +
       '</tr>';
@@ -462,7 +515,7 @@
         return '<tr>' +
           '<td class="cell-model span-2" data-label="모델">' + (e.provider ? providerHtml(e.provider) : '') +
             '<span class="name" style="display:block;margin-top:2px">' + esc(e.modelName || e.modelId) + '</span>' +
-            (price ? '<span class="model-id">입력 ' + fmtPrice(price.inputPrice) + ' · 출력 ' + fmtPrice(price.outputPrice) + ' /1M</span>' : '') +
+            benchPriceLine(price) +
           '</td>' +
           '<td class="bench-summary span-2" data-label="설명">' + esc(e.summary || '') +
             (e.note ? '<span class="bench-note">' + esc(e.note) + '</span>' : '') + '</td>' +
