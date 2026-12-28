@@ -1,79 +1,72 @@
 {
   "_안내": "직접 관리하는 파일입니다. 점수는 공식 발표·논문·리더보드에서 확인한 값만 넣고, 모르면 null로 두세요. 항목마다 sourceUrl(출처)과 asOf(기준 날짜, YYYY-MM-DD)를 채워주세요. 자세한 방법은 README.md 참고.",
-  "updatedAt": "2026-11-20",
+  "updatedAt": "2026-12-28",
   "benchmarks": [
     {
-      "key": "gpqa",
-      "name": "GPQA Diamond",
-      "description": "대학원 수준 과학 문제 (정답률 %)",
+      "key": "tbench41",
+      "name": "Terminal-Bench 4.1",
+      "description": "터미널 환경의 에이전트 작업·코딩 해결률 (%)",
       "unit": "%",
-      "url": "https://arxiv.org/abs/2311.12022"
+      "url": "https://www.tbench.ai/"
     },
     {
-      "key": "swebench",
-      "name": "SWE-bench Verified",
-      "description": "실제 GitHub 이슈 해결 (해결률 %)",
+      "key": "tbenchscience",
+      "name": "Terminal-Bench-Science 0.1",
+      "description": "에이전트 기반 과학 연구 워크플로 해결률 (%)",
       "unit": "%",
-      "url": "https://www.swebench.com/"
-    },
-    {
-      "key": "mmlupro",
-      "name": "MMLU-Pro",
-      "description": "다분야 지식·추론 (정답률 %)",
-      "unit": "%",
-      "url": "https://arxiv.org/abs/2406.01574"
+      "url": "https://www.tbench.ai/news/terminal-bench-science-0-1"
     }
   ],
   "entries": [
     {
-      "modelId": "openai/gpt-5",
-      "modelName": "GPT-5",
-      "provider": "OpenAI",
-      "summary": "OpenAI의 GPT-5 계열 플래그십 모델",
-      "scores": { "gpqa": null, "swebench": null, "mmlupro": null },
-      "sourceUrl": "https://openai.com/index/introducing-gpt-5/",
-      "asOf": null,
-      "note": "점수 미입력 — 공식 발표 자료 확인 후 입력"
-    },
-    {
-      "modelId": "anthropic/claude-sonnet-4.5",
-      "modelName": "Claude Sonnet 4.5",
+      "modelId": "anthropic/claude-opus-5.6",
+      "modelName": "Claude Opus 5.6",
       "provider": "Anthropic",
-      "summary": "코딩·에이전트 작업에 초점을 둔 Anthropic의 중형 모델",
-      "scores": { "gpqa": null, "swebench": null, "mmlupro": null },
-      "sourceUrl": "https://www.anthropic.com/news/claude-sonnet-4-5",
-      "asOf": null,
-      "note": "점수 미입력 — 공식 발표 자료 확인 후 입력"
+      "summary": "장시간 에이전트 코딩·분석·시각 작업에 강한 Anthropic 플래그십 모델",
+      "scores": { "tbench41": 73.0, "tbenchscience": 79.3 },
+      "sourceUrl": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "asOf": "2026-12-21",
+      "note": "제공사 발표값 (하네스·추론 강도 등 측정 조건이 모델마다 다를 수 있음)"
     },
     {
-      "modelId": "google/gemini-2.5-pro",
-      "modelName": "Gemini 2.5 Pro",
+      "modelId": "openai/gpt-6.3-astra",
+      "modelName": "GPT-6.3 Astra",
+      "provider": "OpenAI",
+      "summary": "복잡한 코딩·시각 설계·연구용 OpenAI 플래그십 추론 모델",
+      "scores": { "tbench41": 67.3, "tbenchscience": 78.9 },
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "asOf": "2026-12-11",
+      "note": "제공사 발표값 (하네스·추론 강도 등 측정 조건이 모델마다 다를 수 있음)"
+    },
+    {
+      "modelId": "google/gemini-4-neon",
+      "modelName": "Gemini 4 Neon",
       "provider": "Google",
-      "summary": "긴 컨텍스트와 추론(thinking)을 지원하는 Google의 상위 모델",
-      "scores": { "gpqa": null, "swebench": null, "mmlupro": null },
-      "sourceUrl": "https://ai.google.dev/gemini-api/docs/models",
-      "asOf": null,
-      "note": "점수 미입력 — 공식 발표 자료 확인 후 입력"
+      "summary": "복잡한 코딩·분석 추론·엔터프라이즈 에이전트 워크플로용 Google 상위 모델",
+      "scores": { "tbench41": 65.2, "tbenchscience": 70.5 },
+      "sourceUrl": "https://deepmind.google/models/model-cards/gemini-4-neon/",
+      "asOf": "2026-11-18",
+      "note": "제공사 발표값 (하네스·추론 강도 등 측정 조건이 모델마다 다를 수 있음)"
     },
     {
-      "modelId": "deepseek/deepseek-r1-0528",
-      "modelName": "DeepSeek R1 0528",
+      "modelId": "deepseek/deepseek-v4.1-flash-1214",
+      "modelName": "DeepSeek V4.1 Flash 1214",
       "provider": "DeepSeek",
-      "summary": "가중치가 공개된 DeepSeek의 추론 모델",
-      "scores": { "gpqa": null, "swebench": null, "mmlupro": null },
-      "sourceUrl": "https://github.com/deepseek-ai/DeepSeek-R1",
-      "asOf": null,
-      "note": "점수 미입력 — 공식 저장소 자료 확인 후 입력"
+      "summary": "병렬 도구 호출과 에이전트 성능을 강화한 DeepSeek 오픈 웨이트 멀티모달 MoE 모델",
+      "scores": { "tbench41": 61.1, "tbenchscience": 46.5 },
+      "sourceUrl": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214",
+      "asOf": "2026-12-14",
+      "note": "제공사 발표값 (Claude Code 하네스 기준; 측정 조건이 모델마다 다를 수 있음)"
     },
     {
-      "modelId": "qwen/qwen3-235b-a22b-2507",
-      "modelName": "Qwen3 235B A22B",
+      "modelId": "qwen/qwen4-max",
+      "modelName": "Qwen4 Max",
       "provider": "Qwen (Alibaba)",
-      "summary": "Alibaba Qwen3 계열의 오픈 웨이트 MoE 모델",
-      "scores": { "gpqa": null, "swebench": null, "mmlupro": null },
-      "sourceUrl": "https://qwenlm.github.io/blog/qwen3/",
-      "asOf": null,
-      "note": "점수 미입력 — 공식 블로그 자료 확인 후 입력"
+      "summary": "2.4T 초희소 MoE 아키텍처와 1M 컨텍스트를 갖춘 Qwen4 플래그십 모델",
+      "scores": { "tbench41": null, "tbenchscience": null },
+      "sourceUrl": "https://qwen.ai/blog?id=qwen4-max",
+      "asOf": "2026-11-15",
+      "note": "제공사 발표값 기준 미확인 (하네스·추론 강도 등 측정 조건이 모델마다 다를 수 있음)"
     }
   ]
 }
