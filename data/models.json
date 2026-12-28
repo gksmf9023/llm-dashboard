@@ -180,8 +180,8 @@
       "id": "qwen/qwen4-35b-a3b",
       "name": "Qwen4 35B A3B",
       "provider": "Qwen (Alibaba)",
-      "inputPrice": 0.06,
-      "outputPrice": 0.36,
+      "inputPrice": 0.02,
+      "outputPrice": 0.15,
       "contextLength": 1048576,
       "maxOutputTokens": 65536,
       "created": "2026-12-04",
@@ -1642,14 +1642,20 @@
       "id": "google/gemma-4-26b-a4b-it",
       "name": "Gemma 4 26B A4B ",
       "provider": "Google",
-      "inputPrice": 0.0562,
-      "outputPrice": 0.1688,
+      "inputPrice": 0.075,
+      "outputPrice": 0.225,
       "contextLength": 262144,
       "maxOutputTokens": 235929,
       "created": "2026-04-03",
       "modality": "text+image+video->text",
       "description": "Gemma 4 26B A4B IT is an instruction-tuned Mixture-of-Experts (MoE) model from Google DeepMind.",
       "variants": [
+        {
+          "type": "free",
+          "id": "google/gemma-4-26b-a4b-it:free",
+          "inputPrice": 0,
+          "outputPrice": 0
+        },
         {
           "type": "tee",
           "id": "google/gemma-4-26b-a4b-it:tee",
@@ -1662,14 +1668,20 @@
       "id": "google/gemma-4-31b-it",
       "name": "Gemma 4 31B",
       "provider": "Google",
-      "inputPrice": 0.086,
-      "outputPrice": 0.144,
+      "inputPrice": 0.2,
+      "outputPrice": 0.4,
       "contextLength": 262144,
       "maxOutputTokens": 16384,
       "created": "2026-04-03",
       "modality": "text+image+video->text",
       "description": "Gemma 4 31B Instruct is Google DeepMind's 30.7B dense multimodal model supporting text and image input with text output.",
       "variants": [
+        {
+          "type": "free",
+          "id": "google/gemma-4-31b-it:free",
+          "inputPrice": 0,
+          "outputPrice": 0
+        },
         {
           "type": "tee",
           "id": "google/gemma-4-31b-it:tee",
